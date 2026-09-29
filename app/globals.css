@@ -1,0 +1,29 @@
+/* swlarot.cc — papel y tinta del avatar (spec §4). Sin Tailwind: CSS propio, como apps/developers. */
+:root {
+  --papel: #F5F1E9;
+  --tinta: #15130F;
+  --tinta-2: #5E5950;
+  --titulo: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --texto: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --mono: var(--font-mono), "Geist Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--papel); color: var(--tinta); }
+body { font-family: var(--texto); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.mono { font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; }
+.tenue { color: var(--tinta-2); }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* la página mínima de la fase 0 */
+.minima { min-height: 100vh; min-height: 100svh; max-width: 760px; margin: 0 auto; padding: 12vh 24px 64px; display: flex; flex-direction: column; gap: 20px; }
+.minima-nombre { font-family: var(--titulo); font-stretch: 125%; font-weight: 900; font-size: clamp(48px, 9vw, 112px); line-height: .88; letter-spacing: -.035em; text-transform: uppercase; }
+.minima-lead { font-size: clamp(18px, 2vw, 22px); max-width: 34ch; }
+.minima-dibujando { color: var(--tinta-2); margin-top: 24px; }
+.minima-redes { list-style: none; border-top: 3px solid var(--tinta); }
+.minima-redes li { border-bottom: 1px solid rgba(21, 19, 15, .25); }
+.minima-redes a { display: block; padding: 14px 0; text-decoration: none; font-weight: 600; }
+.minima-redes a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.minima-idioma { align-self: flex-start; margin-top: 16px; }
