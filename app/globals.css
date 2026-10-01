@@ -17,13 +17,85 @@ a { color: inherit; }
 .tenue { color: var(--tinta-2); }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* la página mínima de la fase 0 */
-.minima { min-height: 100vh; min-height: 100svh; max-width: 760px; margin: 0 auto; padding: 12vh 24px 64px; display: flex; flex-direction: column; gap: 20px; }
-.minima-nombre { font-family: var(--titulo); font-stretch: 125%; font-weight: 900; font-size: clamp(48px, 9vw, 112px); line-height: .88; letter-spacing: -.035em; text-transform: uppercase; }
-.minima-lead { font-size: clamp(18px, 2vw, 22px); max-width: 34ch; }
-.minima-dibujando { color: var(--tinta-2); margin-top: 24px; }
-.minima-redes { list-style: none; border-top: 3px solid var(--tinta); }
-.minima-redes li { border-bottom: 1px solid rgba(21, 19, 15, .25); }
-.minima-redes a { display: block; padding: 14px 0; text-decoration: none; font-weight: 600; }
-.minima-redes a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.minima-idioma { align-self: flex-start; margin-top: 16px; }
+/* ── el libro: páginas de viñetas (spec §4) ─────────────────────────────── */
+:root {
+  --margen: clamp(16px, 2.4vw, 36px);
+  --calle: clamp(10px, 1.2vw, 18px);
+  --borde: 3px;
+  --relleno: clamp(14px, 1.6vw, 24px);
+}
+.pagina { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0 var(--margen) var(--margen); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+.nav-marca { font-family: var(--titulo); font-stretch: 125%; font-weight: 900; font-size: 26px; letter-spacing: -.02em; text-decoration: none; }
+.nav-enlaces { display: flex; gap: clamp(14px, 2.2vw, 32px); list-style: none; }
+.nav-enlaces a, .nav-lado a { text-decoration: none; }
+.nav-enlaces a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.nav-lado { display: flex; align-items: center; gap: 18px; }
+.rejilla { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(var(--filas, 2), minmax(0, 1fr)); gap: var(--calle); min-height: 0; }
+.vineta { position: relative; display: block; overflow: hidden; grid-column: var(--c); grid-row: var(--f); background: var(--papel); color: var(--tinta); text-decoration: none; min-height: 0; }
+.vineta[data-tipo="tinta"] { background: var(--tinta); color: var(--papel); }
+.vineta-contenido { position: absolute; inset: 0; padding: var(--relleno); container-type: inline-size; }
+.vineta-borde { position: absolute; inset: 0; border: var(--borde) solid var(--tinta); pointer-events: none; z-index: 3; }
+a.vineta:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+.leyenda { position: absolute; z-index: 2; background: var(--papel); color: var(--tinta); border: 2px solid var(--tinta); padding: 7px 10px; font-family: var(--mono); font-weight: 500; font-size: 11px; line-height: 1.35; letter-spacing: .12em; text-transform: uppercase; max-width: calc(100% - 2 * var(--relleno)); }
+.leyenda[data-pos="arriba-izq"] { top: var(--relleno); left: var(--relleno); }
+.leyenda[data-pos="abajo-der"] { bottom: var(--relleno); right: var(--relleno); }
+.leyenda[data-pos="abajo-izq"] { bottom: var(--relleno); left: var(--relleno); }
+.pose { position: absolute; display: block; height: auto; pointer-events: none; user-select: none; z-index: 1; }
+.pose[data-ancla="fila"] { top: 0; transform: translateY(calc(var(--ancla-y) * -100%)); }
+.pose[data-ancla="columna"] { right: 0; transform: translateX(calc((1 - var(--ancla-x)) * 100%)); }
+.titulo-grande { font-family: var(--titulo); font-stretch: 125%; font-weight: 850; line-height: .86; letter-spacing: -.035em; text-transform: uppercase; }
+.titulo-grande:focus { outline: none; }
+
+/* p. 01 · portada */
+.portada-titulo { position: relative; z-index: 2; margin-top: clamp(48px, 5.5vw, 76px); font-size: clamp(44px, 6.4vw, 104px); }
+.portada-lead { position: relative; z-index: 2; margin-top: 18px; max-width: 30ch; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.4; }
+.pose-portada-pulgar { width: 64%; right: -4%; bottom: -16%; }
+.pose-portada-escritorio { width: 74%; left: 6%; top: -9%; }
+.pose-portada-audifonos { width: 150%; left: -32%; top: -10%; }
+.lab-linea { position: absolute; top: var(--relleno); left: var(--relleno); right: var(--relleno); font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; opacity: .8; }
+.lab-grande { position: absolute; left: var(--relleno); bottom: calc(var(--relleno) - 4px); font-family: var(--titulo); font-stretch: 125%; font-weight: 900; font-size: clamp(32px, 3.6vw, 58px); line-height: .9; }
+
+/* 404 */
+.no-encontrada-titulo { position: relative; z-index: 2; margin-top: clamp(40px, 6vw, 90px); max-width: 12ch; font-size: clamp(40px, 6vw, 100px); }
+.no-encontrada-volver { position: relative; z-index: 2; display: inline-block; margin-top: 28px; }
+.pose-404 { width: min(44%, 560px); bottom: -8%; }
+
+/* p. 02 · Work */
+.work-titulo { position: relative; z-index: 2; margin-top: clamp(48px, 5vw, 70px); font-size: clamp(28px, 15.5cqw, 76px); } /* 15,5cqw: «TRABAJO» cabe en la viñeta de 3 columnas (a 1280 pedía ≤ 16,3; medido 30/09) */
+.work-leyenda-texto { position: relative; z-index: 2; margin-top: 14px; max-width: 22ch; }
+.pose-work-cuaderno { width: 96%; left: 2%; bottom: -8%; }
+.captura { position: absolute; inset: 0; }
+.captura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.captura-tinta { filter: url(#dos-tintas); }
+.captura-color { opacity: 0; transition: opacity .45s cubic-bezier(.22, 1, .36, 1); }
+.vineta:hover .captura-color, .vineta:focus-visible .captura-color, .vineta[data-activa] .captura-color { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .captura-color { transition: none; } }
+.leyenda-titulo { font-size: 13px; letter-spacing: .08em; }
+/* la «página siguiente»: solo en la tira; la barra de «colgado» se apoya en el borde superior */
+.vineta-siguiente { display: none; }
+.pose-siguiente { width: 46%; left: 27%; }
+
+/* la entrada (spec §3 y §7) */
+.entrada { position: fixed; inset: 0; z-index: 50; overflow: auto; background: var(--papel); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--calle); padding: var(--margen); }
+.entrada-titulo { font-family: var(--titulo); font-stretch: 125%; font-weight: 850; font-size: clamp(30px, 4.2vw, 64px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; }
+.entrada-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--calle); min-height: 0; }
+.entrada-opcion { border: 0; cursor: pointer; font: inherit; color: inherit; text-align: left; min-height: 240px; }
+.entrada-opcion:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+.pose-entrada { width: 86%; left: 7%; bottom: -14%; }
+.sonido { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: none; border: 0; color: inherit; cursor: pointer; padding: 6px 0; }
+@media (max-width: 599px) { .entrada-opciones { grid-template-columns: 1fr; } }
+
+/* ── modo tira: teléfonos y pantallas bajas (spec §3) ── */
+@media (max-width: 899px), (max-height: 599px), (hover: none) and (pointer: coarse) {
+  .pagina { height: auto; min-height: 100vh; min-height: 100svh; }
+  .nav { flex-wrap: wrap; padding-block: 12px; }
+  .nav nav { order: 3; width: 100%; }
+  .nav-enlaces { justify-content: space-between; }
+  .rejilla { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .rejilla .vineta { grid-column: auto; grid-row: auto; min-height: var(--alto-tira, 62vw); }
+  .pose-portada-pulgar { width: 86%; right: -6%; bottom: -22%; }
+  .vineta-siguiente { display: block; }
+  .pose-work-cuaderno { bottom: -30%; }
+  .pose-404 { width: 120%; bottom: -4%; }
+}

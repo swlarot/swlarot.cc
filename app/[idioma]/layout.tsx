@@ -5,6 +5,7 @@ import "../globals.css";
 import { IDIOMAS, BASE, alternas } from "@/lib/idioma";
 import { idiomaDe } from "@/lib/idioma-servidor";
 import { textos } from "@/lib/textos";
+import { SonidoGlobal } from "@/components/sonido/SonidoGlobal";
 
 type Params = { params: Promise<{ idioma: string }> };
 
@@ -29,7 +30,21 @@ export default async function RaizIdioma({ children, params }: Params & { childr
   const idioma = await idiomaDe(params);
   return (
     <html lang={idioma} className={`${archivo.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+          {/* dos tintas: la luminancia de la captura, repartida entre la tinta #15130F y el papel #F5F1E9 */}
+          <filter id="dos-tintas" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.0824 0.9608" />
+              <feFuncG type="table" tableValues="0.0745 0.9451" />
+              <feFuncB type="table" tableValues="0.0588 0.9137" />
+            </feComponentTransfer>
+          </filter>
+        </svg>
+        {children}
+        <SonidoGlobal />
+      </body>
     </html>
   );
 }

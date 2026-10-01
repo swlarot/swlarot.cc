@@ -6,6 +6,7 @@ export type Pagina = { id: string; ruta: string };
 
 export const PAGINAS: readonly Pagina[] = [
   { id: "portada", ruta: "/" },
+  { id: "work", ruta: "/work" },
 ];
 
 export const indiceDe = (ruta: string): number => PAGINAS.findIndex((p) => p.ruta === ruta);

@@ -8,6 +8,7 @@ COPY apps/site/package.json apps/site/
 COPY apps/developers/package.json apps/developers/
 COPY apps/swlarot/package.json apps/swlarot/
 COPY packages/ui/package.json packages/ui/
+COPY packages/contenido/package.json packages/contenido/
 RUN bun install --frozen-lockfile
 COPY . .
 ENV NEXT_OUTPUT=standalone NEXT_TELEMETRY_DISABLED=1

@@ -1,4 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { sinEntrada } from "./util";
+
+test.beforeEach(async ({ context }) => sinEntrada(context));
 
 const sinBarra = (u: string | null) => (u ?? "").replace(/\/$/, "");
 

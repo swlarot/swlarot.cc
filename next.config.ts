@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false, // el CLAUDE.md del repo es nuestro (raíz); Next no genera el suyo aquí
   devIndicators: false,
+  transpilePackages: ["@vorluno/contenido"],
   outputFileTracingRoot: path.join(__dirname, "../../"),
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
 };
