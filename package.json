@@ -8,7 +8,10 @@
     "start": "next start -p 3300",
     "poses": "node --experimental-strip-types --no-warnings scripts/poses.ts",
     "test": "bun test",
-    "test:e2e": "playwright test --workers=1"
+    "test:e2e": "playwright test --workers=1",
+    "cv": "node --experimental-strip-types --no-warnings scripts/cv.ts",
+    "og": "node --experimental-strip-types --no-warnings scripts/og.ts",
+    "marca": "node --experimental-strip-types --no-warnings scripts/marca.ts"
   },
   "dependencies": {
     "@vorluno/contenido": "workspace:*",

@@ -3,9 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { sinEntrada } from "./util";
 
 test.beforeEach(async ({ context }) => sinEntrada(context));
-const PROYECTO = 'a[data-vineta][href^="https://vorluno.dev/work/"]';
+const PROYECTO = 'a[data-vineta][href^="/work/"]';
 
-test("Work: el título y seis proyectos con su captura en dos tintas y su enlace al caso", async ({ page }) => {
+test("Work: el título y seis proyectos con su captura en dos tintas y su enlace a su página", async ({ page }) => {
   await page.goto("/work");
   await expect(page.locator("h1")).toHaveText("Work");
   await expect(page.locator(PROYECTO)).toHaveCount(6);

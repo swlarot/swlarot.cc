@@ -1,7 +1,7 @@
 import { test, expect } from "bun:test";
 import { sentidoDeTecla } from "../../lib/teclas";
 
-const base = { altKey: false, ctrlKey: false, metaKey: false, shiftKey: false, interactivo: false };
+const base = { altKey: false, ctrlKey: false, metaKey: false, shiftKey: false, interactivo: false, repeat: false };
 
 test("flechas, AvPág/RePág y espacio", () => {
   expect(sentidoDeTecla({ ...base, key: "ArrowRight" })).toBe("siguiente");
@@ -20,4 +20,8 @@ test("con modificadores, dentro de un control o con otra tecla: nada", () => {
   expect(sentidoDeTecla({ ...base, key: "ArrowRight", shiftKey: true })).toBeNull();
   expect(sentidoDeTecla({ ...base, key: "ArrowRight", interactivo: true })).toBeNull();
   expect(sentidoDeTecla({ ...base, key: "a" })).toBeNull();
+});
+
+test("una tecla mantenida (repetición) no pasa más páginas", () => {
+  expect(sentidoDeTecla({ ...base, key: "ArrowRight", repeat: true })).toBeNull();
 });

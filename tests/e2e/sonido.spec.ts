@@ -84,3 +84,22 @@ test("en una pantalla baja (teléfono en horizontal) las dos opciones de la entr
     expect(b!.y + b!.height, n).toBeLessThanOrEqual(390);
   }
 });
+
+test("un doble clic en la entrada cuenta una sola vez (gana la primera respuesta)", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.evaluate(() => {
+    const [con, sin] = document.querySelectorAll<HTMLButtonElement>('[role="dialog"] button');
+    con.click(); sin.click();
+  });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("swlarot.sonido"))).toBe("on");
+});
+
+test("quien llega primero a Work no ve la entrada al pasar luego a la portada", async ({ page }) => {
+  await page.goto("/work");
+  await page.locator(".nav-marca").click();
+  await expect(page).toHaveURL(RAIZ);
+  await page.waitForTimeout(500);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

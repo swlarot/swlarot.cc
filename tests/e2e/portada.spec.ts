@@ -59,3 +59,14 @@ test("axe limpio en la portada, en los dos idiomas", async ({ page }) => {
     expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
   }
 });
+
+test("en la tira, la portada lleva como mucho tres poses (la de «Next page» va sin personaje)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator("[data-pose]:visible")).toHaveCount(3);
+});
+
+test("el texto de la viñeta Lab no usa opacidad (color medido)", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator(".lab-linea").evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
+});

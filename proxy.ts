@@ -10,4 +10,5 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(new URL(d.a + search, request.url), 308);
 }
 
-export const config = { matcher: ["/((?!_next/|.*\\..*).*)"] };
+// robots.txt y sitemap.xml también pasan, para que www los redirija (lib/rutas los deja seguir en el dominio bueno)
+export const config = { matcher: ["/((?!_next/|.*\\..*).*)", "/robots.txt", "/sitemap.xml"] };

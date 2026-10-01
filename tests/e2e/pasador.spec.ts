@@ -9,8 +9,8 @@ test("la rueda pasa de la portada a Work; el foco cae en el H1 nuevo y todo qued
   await pasadorListo(page);
   await page.mouse.move(720, 450);
   await page.mouse.wheel(0, 120);
-  // en desarrollo Next compila /work la primera vez que se visita (en producción ya está hecha y precargada)
-  await expect(page).toHaveURL(/\/work$/, { timeout: 20_000 });
+  // en desarrollo Next compila /work la primera vez que se visita (en producción ya está hecha y precargada); con poca RAM, > 20 s
+  await expect(page).toHaveURL(/\/work$/, { timeout: 45_000 });
   await expect(page.locator("h1")).toBeFocused();
   await page.waitForTimeout(1000);
   const ops = await page.locator("[data-vineta]:visible").evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));

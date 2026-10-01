@@ -54,3 +54,36 @@ test("si el navegador no puede crear el audio, desbloquear no lanza y tocar no s
   expect(m.tocar("boligrafo")).toBe(false);
   expect(m.estado).toBe("sin-contexto");
 });
+
+/** Contexto falso con estado real: suspend/resume cambian `state` y se cuentan. */
+function contextoConEstado() {
+  const llamadas = { suspend: 0, resume: 0 };
+  const param = () => ({ value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} });
+  const nodo = () => ({ connect: (x: unknown) => x, gain: param(), frequency: param(), Q: param(), type: "", buffer: null, start() {}, stop() {} });
+  const ctx = {
+    currentTime: 0, sampleRate: 48000, state: "running" as AudioContextState, destination: {},
+    async resume() { llamadas.resume++; ctx.state = "running"; }, async suspend() { llamadas.suspend++; ctx.state = "suspended"; },
+    createGain: nodo, createBiquadFilter: nodo, createOscillator: nodo, createBufferSource: nodo,
+    createBuffer: (_c: number, n: number) => ({ getChannelData: () => new Float32Array(n) }),
+  };
+  return { ctx: ctx as unknown as Contexto, llamadas, estado: () => ctx.state };
+}
+
+test("apagar el sonido suspende el audio (el hilo de audio no trabaja en reposo)", () => {
+  const f = contextoConEstado();
+  const m = crearMotor(() => f.ctx);
+  m.fijarActivo(true); m.desbloquear();
+  m.fijarActivo(false);
+  expect(f.llamadas.suspend).toBe(1);
+});
+
+test("tras el último sonido el audio se suspende solo, y vuelve al tocar otro", async () => {
+  const f = contextoConEstado();
+  const m = crearMotor(() => f.ctx, { reposoMs: 50 });
+  m.fijarActivo(true); m.desbloquear();
+  m.tocar("lapiz");
+  await new Promise((ok) => setTimeout(ok, 120));
+  expect(f.estado()).toBe("suspended");
+  expect(m.tocar("lapiz")).toBe(true);
+  expect(f.llamadas.resume).toBeGreaterThanOrEqual(1);
+});

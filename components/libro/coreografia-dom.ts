@@ -28,7 +28,8 @@ export function salir(pagina: Element | null): Promise<void> {
   ).finished)).then(listo, listo);
 }
 
-export function entrar(pagina: Element | null): void {
+/** `retrasoMs`: cuándo empieza el trazado de las viñetas (al abrir un proyecto, después de que la página empiece a crecer). */
+export function entrar(pagina: Element | null, retrasoMs = 0): void {
   if (!pagina) return;
   if (matchMedia(REDUCIDO).matches) {
     pagina.animate([{ opacity: 0 }, { opacity: 1 }], { duration: TIEMPOS.reducidoMs, fill: "backwards" });
@@ -37,11 +38,11 @@ export function entrar(pagina: Element | null): void {
   const els = vinetasEnOrden(pagina);
   const paso = escalon(els.length, TIEMPOS.escalonEntradaMs, TIEMPOS.spreadEntradaMaxMs);
   els.forEach((el, i) => {
-    const t0 = i * paso;
+    const t0 = retrasoMs + i * paso;
     el.querySelector(".vineta-borde")?.animate([{ clipPath: "inset(0 100% 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: TIEMPOS.bordeMs, delay: t0, easing: EASE, fill: "backwards" });
     el.querySelector(".vineta-contenido")?.animate([{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }], { duration: TIEMPOS.contenidoMs, delay: t0 + TIEMPOS.contenidoDesdeMs, easing: EASE, fill: "backwards" });
   });
-  const inicioPose = paso * Math.max(0, els.length - 1) + TIEMPOS.bordeMs;
+  const inicioPose = retrasoMs + paso * Math.max(0, els.length - 1) + TIEMPOS.bordeMs;
   for (const p of pagina.querySelectorAll<HTMLElement>("[data-pose]")) {
     if (p.getClientRects().length === 0) continue;
     p.animate(

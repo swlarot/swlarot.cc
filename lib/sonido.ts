@@ -22,9 +22,12 @@ export const RECETAS: Record<NombreSonido, Receta> = {
   boligrafo: { ruido: { duracion: 0.012, filtro: "highpass", frecuencia: 3200, q: 1.2, ganancia: 0.7 }, tono: { tipo: "square", desde: 2400, hasta: 1800, duracion: 0.01, ganancia: 0.08 }, ataque: 0.001, caida: 0.012 },
 };
 
-export function crearMotor(nuevoContexto: () => Contexto) {
+export function crearMotor(nuevoContexto: () => Contexto, { reposoMs = 600 }: { reposoMs?: number } = {}) {
   let ctx: Contexto | null = null;
   let activo = false;
+  let reposo: ReturnType<typeof setTimeout> | undefined;
+  /** En reposo el hilo de audio se apaga (spec §6: nada trabaja con la página quieta); vuelve al tocar otro sonido. */
+  const dormir = () => { clearTimeout(reposo); if (ctx?.state === "running") void ctx.suspend(); };
   const ruidos = new Map<number, AudioBuffer>();
 
   const ruidoBlanco = (c: Contexto, seg: number): AudioBuffer => {
@@ -53,6 +56,9 @@ export function crearMotor(nuevoContexto: () => Contexto) {
   /** Programa el sonido; si el contexto aún se está reanudando, suena en cuanto arranque. Devuelve si se programó. */
   const tocar = (nombre: NombreSonido): boolean => {
     if (!activo || !ctx || ctx.state === "closed") return false;
+    if (ctx.state === "suspended") void ctx.resume();
+    clearTimeout(reposo);
+    reposo = setTimeout(dormir, reposoMs);
     const r = RECETAS[nombre], t = ctx.currentTime;
     const salida = ctx.createGain();
     salida.gain.setValueAtTime(0, t);
@@ -81,7 +87,7 @@ export function crearMotor(nuevoContexto: () => Contexto) {
   return {
     get activo() { return activo; },
     get estado(): AudioContextState | "sin-contexto" { return ctx?.state ?? "sin-contexto"; },
-    fijarActivo(v: boolean) { activo = v; },
+    fijarActivo(v: boolean) { activo = v; if (!v) dormir(); },
     desbloquear,
     tocar,
     suspender() { if (ctx?.state === "running") void ctx.suspend(); },

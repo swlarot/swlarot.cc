@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import { suscribir, leer, leerServidor, elegir, motor } from "./sonido/estado";
+import { usePathname } from "next/navigation";
+import { suscribir, leer, leerServidor, elegir, motor, PRIMERA_RUTA } from "./sonido/estado";
 import { entrar } from "./libro/coreografia-dom";
 import { Pose } from "./Pose";
 import { textos } from "@/lib/textos";
@@ -14,9 +15,13 @@ import type { Preferencia } from "@/lib/preferencia";
   hace su entrada de viñetas.
 */
 export function Entrada({ idioma }: { idioma: Idioma }) {
-  const pref = useSyncExternalStore(suscribir, leer, leerServidor);
+  const prefGuardada = useSyncExternalStore(suscribir, leer, leerServidor);
+  const ruta = usePathname();
+  // fuera de la primera página de la carga, se trata como ya respondida (no se pregunta a mitad de visita)
+  const pref = prefGuardada === null && ruta !== PRIMERA_RUTA ? "off" : prefGuardada;
   const [yendo, setYendo] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
+  const respondida = useRef(false); // una ref, no estado: dos clics en el mismo evento verían el estado viejo
 
   useEffect(() => {
     if (pref !== null) return;
@@ -31,6 +36,8 @@ export function Entrada({ idioma }: { idioma: Idioma }) {
   const t = textos(idioma).entrada;
 
   const responder = (p: Preferencia) => {
+    if (respondida.current) return; // un doble clic o Escape durante el fundido cuentan una sola vez
+    respondida.current = true;
     setYendo(true);
     elegir(p);
     motor.tocar("boligrafo");

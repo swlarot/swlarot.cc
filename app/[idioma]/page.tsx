@@ -4,8 +4,9 @@ import { Vineta } from "@/components/Vineta";
 import { Leyenda } from "@/components/Leyenda";
 import { Pose } from "@/components/Pose";
 import { JsonLd } from "@/components/JsonLd";
-import { alternas, rutaEn } from "@/lib/idioma";
+import { rutaEn } from "@/lib/idioma";
 import { idiomaDe } from "@/lib/idioma-servidor";
+import { metaDe } from "@/lib/og";
 import { personaJsonLd } from "@/lib/persona";
 import { textos } from "@/lib/textos";
 import { Entrada } from "@/components/Entrada";
@@ -13,7 +14,8 @@ import { Entrada } from "@/components/Entrada";
 type Props = { params: Promise<{ idioma: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { alternates: alternas(await idiomaDe(params), "/") };
+  const idioma = await idiomaDe(params);
+  return metaDe(idioma, "/", { descripcion: textos(idioma).meta.descripcion });
 }
 
 /** p. 01, la portada (spec §3): el mockup B aprobado el 29/09 — el nombre con el pulgar, y tres puertas. */
@@ -22,7 +24,7 @@ export default async function Portada({ params }: Props) {
   const t = textos(idioma);
   return (
     <>
-    <Pagina ruta="/" idioma={idioma}>
+    <Pagina ruta="/" idioma={idioma} poseSiguiente={false /* spec §4: como mucho tres poses en la portada */}>
       <Vineta c="1 / 8" f="1 / 3" altoTira="150vw">
         <Leyenda pos="arriba-izq">{t.portada.leyenda}</Leyenda>
         <h1 className="titulo-grande portada-titulo" tabIndex={-1}>José{" "}<br />González</h1>

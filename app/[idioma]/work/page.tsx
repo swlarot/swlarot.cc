@@ -5,8 +5,9 @@ import { Vineta } from "@/components/Vineta";
 import { Leyenda } from "@/components/Leyenda";
 import { Pose } from "@/components/Pose";
 import { Captura } from "@/components/Captura";
-import { alternas } from "@/lib/idioma";
+import { rutaEn } from "@/lib/idioma";
 import { idiomaDe } from "@/lib/idioma-servidor";
+import { metaDe } from "@/lib/og";
 import { cuandoEn } from "@/lib/fechas";
 import { textos } from "@/lib/textos";
 
@@ -18,10 +19,11 @@ if (PROYECTOS.length !== CELDAS.length) throw new Error(`work: ${PROYECTOS.lengt
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const idioma = await idiomaDe(params);
-  return { title: textos(idioma).work.titulo, alternates: alternas(idioma, "/work") };
+  const t = textos(idioma).work;
+  return metaDe(idioma, "/work", { titulo: t.titulo, descripcion: t.leyenda });
 }
 
-/** p. 02, Work (spec §3). En el prototipo cada proyecto abre su caso en vorluno.dev; el plan 2 trae «su versión» aquí. */
+/** p. 02, Work (spec §3): cada proyecto abre mi versión del caso (/work/<slug>); el caso completo sigue en vorluno.dev. */
 export default async function Work({ params }: Props) {
   const idioma = await idiomaDe(params);
   const t = textos(idioma);
@@ -33,7 +35,7 @@ export default async function Work({ params }: Props) {
         <Pose id="cuaderno" className="pose-work-cuaderno" />
       </Vineta>
       {PROYECTOS.map((p, i) => (
-        <Vineta key={p.slug} c={CELDAS[i][0]} f={CELDAS[i][1]} href={`https://vorluno.dev/work/${p.slug}`} externo altoTira="64vw">
+        <Vineta key={p.slug} c={CELDAS[i][0]} f={CELDAS[i][1]} href={rutaEn(idioma, `/work/${p.slug}`)} altoTira="64vw">
           <Captura poster={p.video.posterSet} />
           <Leyenda pos="abajo-izq">
             <span className="leyenda-titulo">{p.titulo}</span><br />

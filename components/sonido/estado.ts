@@ -22,6 +22,10 @@ export function leer(): Preferencia | null {
 }
 export const leerServidor = (): undefined => undefined;
 
+/** La primera página que cargó esta pestaña (se fija al cargar este módulo). La entrada solo se muestra ahí: quien llega
+ *  primero a /work y pasa luego a la portada no la ve a mitad de visita. */
+export const PRIMERA_RUTA = typeof window === "undefined" ? null : window.location.pathname;
+
 /** Llamar SOLO desde un gesto (clic o tecla): encender desbloquea el audio. */
 export function elegir(p: Preferencia): void {
   preferencia = p;
