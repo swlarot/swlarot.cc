@@ -5,6 +5,7 @@ import { Vineta } from "@/components/Vineta";
 import { Leyenda } from "@/components/Leyenda";
 import { Pose } from "@/components/Pose";
 import { Captura } from "@/components/Captura";
+import { ENCUADRES } from "@/lib/encuadres";
 import { rutaEn } from "@/lib/idioma";
 import { idiomaDe } from "@/lib/idioma-servidor";
 import { metaDe } from "@/lib/og";
@@ -36,7 +37,7 @@ export default async function Work({ params }: Props) {
       </Vineta>
       {PROYECTOS.map((p, i) => (
         <Vineta key={p.slug} c={CELDAS[i][0]} f={CELDAS[i][1]} href={rutaEn(idioma, `/work/${p.slug}`)} altoTira="64vw">
-          <Captura poster={p.video.posterSet} />
+          <Captura poster={p.video.posterSet} encuadre={ENCUADRES[p.slug]} />
           <Leyenda pos="abajo-izq">
             <span className="leyenda-titulo">{p.titulo}</span><br />
             {t.work.tipos[p.tipo]} · {cuandoEn(idioma, p.cuando)}

@@ -74,7 +74,7 @@ test("llms.txt: quién soy, las páginas en los dos idiomas, los proyectos y el 
   expect(r.status()).toBe(200);
   expect(r.headers()["content-type"]).toContain("text/plain");
   const t = await r.text();
-  for (const s of ["# José González (swlarot)", "https://swlarot.cc/about", "https://swlarot.cc/es/about", "https://swlarot.cc/work/niiko", "https://swlarot.cc/cv.pdf", "contacto@vorluno.dev"]) expect(t).toContain(s);
+  for (const s of ["# José González (swlarot)", "https://swlarot.cc/about", "https://swlarot.cc/es/about", "https://swlarot.cc/work/niiko", "https://swlarot.cc/cv.pdf", "work@swlarot.cc", "## Hackathons"]) expect(t).toContain(s);
 });
 
 test("la plantilla de las imágenes OG no existe en producción ni se indexa", async ({ page }) => {

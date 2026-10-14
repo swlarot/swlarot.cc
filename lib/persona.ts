@@ -15,7 +15,7 @@ export function personaJsonLd(idioma: Idioma) {
       "@type": "Person",
       name: "José González",
       alternateName: ["José Luis González Montenegro", "swlarot"],
-      jobTitle: idioma === "en" ? "Founder and lead engineer" : "Fundador e ingeniero principal",
+      jobTitle: "Full Stack Engineer", // el titular de su CV (13/10/2026), igual en los dos idiomas
       worksFor: { "@type": "Organization", name: "Vorluno", url: VORLUNO.href },
       address: { "@type": "PostalAddress", addressCountry: "PA" },
       email: `mailto:${CORREO}`,

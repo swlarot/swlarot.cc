@@ -2,11 +2,11 @@
 export const en = {
   meta: {
     titulo: "José González — swlarot",
-    descripcion: "José González (swlarot): founder and lead engineer at Vorluno. Software, WebGL and the systems underneath, built from Panamá.",
+    descripcion: "José González (swlarot): Full Stack Engineer with systems in production since 2023. Software, WebGL and the systems underneath, built from Panamá.",
   },
   nav: { marca: "swlarot, cover", etiqueta: "Sections", portada: "Cover", work: "Work", lab: "Lab", writing: "Writing", about: "About", contact: "Contact", pagina: "p.", sumario: "Contents", de: "of", anterior: "Previous page", siguiente: "Next page" },
   portada: {
-    leyenda: "Swlarot. Founder of Vorluno. Panamá.",
+    leyenda: "Swlarot. Full Stack Engineer. Panamá.",
     lead: "I build the whole thing, from the ledger in the database to the last frame on screen.",
     work: "Work: six projects, end to end",
     about: "About: the long version",
@@ -37,6 +37,7 @@ export const en = {
     stack: "Stack",
     estudios: "Education",
     certificaciones: "Certifications",
+    hackatones: "Hackathons",
     enCurso: "in progress",
     cv: "Download my CV (PDF)",
     cvNota: "Every role with its achievements.",

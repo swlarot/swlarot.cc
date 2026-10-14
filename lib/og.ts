@@ -4,6 +4,7 @@ import type { PoseId } from "./poses.generado";
 import { alternas, rutaEn, type Idioma } from "./idioma";
 import { textos } from "./textos";
 import { CASOS_AUTOR } from "./casos-autor";
+import { CORREO } from "./redes";
 
 /*
   LAS IMÁGENES PARA REDES (spec §9, plan 2 Task 12): una por página del libro y por proyecto, en cada idioma, de 1200×630.
@@ -17,7 +18,7 @@ export const OG_PAGINAS: readonly OgPagina[] = [
   { id: "work", ruta: "/work", pose: "cuaderno" },
   { id: "lab", ruta: "/lab", pose: "piensa" },
   { id: "writing", ruta: "/writing", pose: "lee" },
-  { id: "about", ruta: "/about", pose: "acostado" },
+  { id: "about", ruta: "/about", pose: "piensa" },
   { id: "contact", ruta: "/contact", pose: "corazon" },
   ...PROYECTOS.map((p) => ({ id: `work-${p.slug}`, ruta: `/work/${p.slug}`, pose: "escritorio" as const })),
 ];
@@ -42,7 +43,7 @@ export function ogTextos(idioma: Idioma, ruta: string): { rotulo: string; titulo
     case "/lab": return { rotulo: t.lab.leyenda, titulo: t.lab.titulo, linea: t.lab.lead };
     case "/writing": return { rotulo: t.writing.leyenda, titulo: t.writing.titulo, linea: t.writing.lead };
     case "/about": return { rotulo: t.about.leyenda, titulo: t.about.titulo, linea: t.meta.descripcion };
-    case "/contact": return { rotulo: t.contacto.leyenda, titulo: t.contacto.titulo, linea: "contacto@vorluno.dev · @swlarot" };
+    case "/contact": return { rotulo: t.contacto.leyenda, titulo: t.contacto.titulo, linea: `${CORREO} · @swlarot` };
   }
   throw new Error(`og: sin textos para ${ruta}`);
 }

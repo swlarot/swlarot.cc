@@ -1,5 +1,5 @@
-/** Los perfiles de José (dados por él el 29/09/2026) y el correo de contacto (el de su LinkedIn). Spec §8. */
-export const CORREO = "contacto@vorluno.dev";
+/** Los perfiles de José (dados por él el 29/09/2026) y el correo de contacto: work@swlarot.cc, el de su CV desde el 13/10/2026. Spec §8. */
+export const CORREO = "work@swlarot.cc";
 export const REDES = [
   { id: "x", etiqueta: "X", usuario: "@swlarot", href: "https://x.com/swlarot" },
   { id: "instagram", etiqueta: "Instagram", usuario: "@swlarot", href: "https://www.instagram.com/swlarot/" },

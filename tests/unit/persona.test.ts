@@ -11,8 +11,10 @@ test("ProfilePage con Person: nombre, alias y perfiles enlazados", () => {
   expect(j.mainEntity.sameAs).toEqual([...REDES.map((r) => r.href), "https://vorluno.dev"]);
 });
 
-test("en español: URL y cargo en español", () => {
+test("en español: URL en español; el cargo es el titular del CV en los dos idiomas", () => {
   const j = personaJsonLd("es");
   expect(j.url).toBe("https://swlarot.cc/es");
-  expect(j.mainEntity.jobTitle).toBe("Fundador e ingeniero principal");
+  expect(j.mainEntity.jobTitle).toBe("Full Stack Engineer");
+  expect(personaJsonLd("en").mainEntity.jobTitle).toBe("Full Stack Engineer");
+  expect(j.mainEntity.email).toBe("mailto:work@swlarot.cc");
 });

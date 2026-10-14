@@ -80,6 +80,10 @@ a.vineta:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
 .pose-work-cuaderno { width: 96%; left: 2%; bottom: -8%; }
 .captura { position: absolute; inset: 0; }
 .captura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* acercada sobre su titular (lib/encuadres.ts): el póster (1440×900, 1,6:1) mide lo que haga falta para que la celda enseñe
+   `--ancho` de su anchura, sin bajar nunca de cubrirla (160cqh), y se coloca como un object-position en (--x, --y) */
+.captura[data-encuadre] { container-type: size; }
+.captura[data-encuadre] img { --w: max(100cqw / var(--ancho), 160cqh); inset: auto; left: calc(var(--x) * (100cqw - var(--w))); top: calc(var(--y) * (100cqh - var(--w) * .625)); width: var(--w); height: calc(var(--w) * .625); object-fit: fill; }
 .captura-tinta { filter: url(#dos-tintas); }
 .captura-color { opacity: 0; transition: opacity .45s cubic-bezier(.22, 1, .36, 1); }
 .vineta:hover .captura-color, .vineta:focus-visible .captura-color, .vineta[data-activa] .captura-color { opacity: 1; }
@@ -108,14 +112,19 @@ a.vineta:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
 /* p. 05 · About */
 .about-titulo { position: relative; z-index: 2; margin-top: clamp(48px, 5vw, 70px); font-size: clamp(36px, 14cqw, 104px); }
 .about-titular { position: relative; z-index: 2; margin-top: 12px; max-width: 34ch; font-size: clamp(14px, 3.4cqw, 17px); line-height: 1.4; }
-.pose-about { width: 84%; left: 4%; bottom: -25%; }
+/* «piensa» se mide por el alto de la viñeta (apaisada): la cabeza y la mano quedan en la columna libre a la derecha del texto */
+.pose-about { width: auto; height: 112%; right: -11%; bottom: -36%; }
+@container (max-width: 320px) { .pose-about { height: 72%; right: -10%; bottom: -26%; } } /* viñeta estrecha (ventanas de 1024 a ~1150): más pequeña y por debajo de la nota */
+.about-nota { position: relative; z-index: 2; }
 .about-cv { position: relative; z-index: 2; }
 .about-segundo { margin-top: 12px; }
 .about-origen { margin-top: 16px; display: grid; gap: 14px; font-size: clamp(15px, 6.2cqw, 19px); line-height: 1.32; }
 .about-origen span { display: block; }
 .about-firma { margin-top: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
 .about-empleos { list-style: none; margin-top: 9px; display: grid; gap: 6px; }
+/* en escritorio, el periodo a la izquierda y el cargo a la derecha (una línea por puesto, como en un CV); en la tira, apilados */
 .about-empleos li { display: grid; gap: 1px; }
+.about-filas li { grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 12px; align-items: baseline; }
 .about-periodo { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
 .about-rol { font-size: clamp(13px, 3.1cqw, 15px); line-height: 1.28; }
 .about-stack { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
@@ -191,12 +200,15 @@ a.vineta:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
   .pose-portada-pulgar { width: 86%; right: -6%; bottom: -22%; }
   .vineta-siguiente { display: block; }
   .pose-work-cuaderno { bottom: -30%; }
+  .captura[data-encuadre] { container-type: normal; }
+  .captura[data-encuadre] img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pose-404 { width: 120%; bottom: -4%; }
   /* las viñetas de texto crecen con su texto (en escritorio, el texto cabe en la viñeta: lo vigila el e2e) */
   .vineta-texto .vineta-contenido { position: relative; inset: auto; }
   .pose-caso { width: 92%; left: 4%; bottom: -10%; }
   .vineta-texto .vineta-contenido:has(.pose) { min-height: var(--alto-tira); }
-  .pose-about { width: 86%; right: -8%; bottom: -12%; }
+  .pose-about { width: 86%; height: auto; right: -8%; bottom: -12%; }
+  .about-filas li { grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .lab-retirados { grid-template-columns: minmax(0, 1fr); }
 }
 

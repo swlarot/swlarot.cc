@@ -4,11 +4,11 @@ import type { Textos } from "./en";
 export const es: Textos = {
   meta: {
     titulo: "José González — swlarot",
-    descripcion: "José González (swlarot): fundador e ingeniero principal de Vorluno. Software, WebGL y los sistemas que hay debajo, hechos desde Panamá.",
+    descripcion: "José González (swlarot): Full Stack Engineer con sistemas en producción desde 2023. Software, WebGL y los sistemas que hay debajo, hechos desde Panamá.",
   },
   nav: { marca: "swlarot, portada", etiqueta: "Secciones", portada: "Portada", work: "Trabajo", lab: "Lab", writing: "Escritos", about: "Sobre mí", contact: "Contacto", pagina: "p.", sumario: "Sumario", de: "de", anterior: "Página anterior", siguiente: "Página siguiente" },
   portada: {
-    leyenda: "Swlarot. Fundador de Vorluno. Panamá.",
+    leyenda: "Swlarot. Full Stack Engineer. Panamá.",
     lead: "Construyo todo, desde el libro mayor en la base de datos hasta el último fotograma en pantalla.",
     work: "Trabajo: seis proyectos, de punta a punta",
     about: "Sobre mí: la versión larga",
@@ -39,6 +39,7 @@ export const es: Textos = {
     stack: "Stack",
     estudios: "Estudios",
     certificaciones: "Certificaciones",
+    hackatones: "Hackatones",
     enCurso: "en curso",
     cv: "Descargar mi CV (PDF)",
     cvNota: "Cada puesto con sus logros.",

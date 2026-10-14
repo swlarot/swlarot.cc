@@ -5,7 +5,7 @@ import { BASE } from "@/lib/idioma";
 import { CORREO, REDES } from "@/lib/redes";
 import { cuandoEn } from "@/lib/fechas";
 import { CASOS_AUTOR } from "@/lib/casos-autor";
-import { EMPLEOS, ESTUDIOS, CERTIFICACIONES, STACK, TITULAR, RESUMEN, mes, periodo } from "@/lib/trayectoria";
+import { EMPLEOS, ESTUDIOS, CERTIFICACIONES, HACKATONES, STACK, TITULAR, RESUMEN, mes, periodoDe } from "@/lib/trayectoria";
 import { textos } from "@/lib/textos";
 
 type Props = { params: Promise<{ idioma: string }> };
@@ -17,13 +17,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const ROTULOS = {
-  en: { resumen: "Profile", experiencia: "Experience", proyectos: "Selected work", stack: "Stack", estudios: "Education", certificaciones: "Certifications", enCurso: "in progress" },
-  es: { resumen: "Perfil", experiencia: "Experiencia", proyectos: "Trabajo seleccionado", stack: "Stack", estudios: "Estudios", certificaciones: "Certificaciones", enCurso: "en curso" },
+  en: { resumen: "Profile", experiencia: "Experience", hackatones: "Hackathons", proyectos: "Selected work", stack: "Stack", estudios: "Education", certificaciones: "Certifications", enCurso: "in progress" },
+  es: { resumen: "Perfil", experiencia: "Experiencia", hackatones: "Hackatones", proyectos: "Trabajo seleccionado", stack: "Stack", estudios: "Estudios", certificaciones: "Certificaciones", enCurso: "en curso" },
 } as const;
 
 /**
- * El CV (spec §10): A4, papel y tinta, una sola fuente con About (lib/trayectoria.ts). `scripts/cv.ts` lo imprime a
- * public/cv.pdf y public/es/cv.pdf. Sin nav ni sonido: es un documento.
+ * El CV (spec §10): A4, papel y tinta, una sola fuente con About (lib/trayectoria.ts). Desde el 13/10/2026 el PDF publicado
+ * es el de Jose (public/cv.pdf); esta ruta queda como vista previa, que `scripts/cv.ts` imprime a tmp/cv/. Sin nav ni
+ * sonido: es un documento.
  */
 export default async function Cv({ params }: Props) {
   const idioma = await idiomaDe(params);
@@ -48,11 +49,17 @@ export default async function Cv({ params }: Props) {
         <h2>{r.experiencia}</h2>
         {EMPLEOS.map((e) => (
           <article key={e.id} className="cv-empleo">
-            <p className="cv-linea"><strong>{e.rol[idioma]} · {e.donde}</strong><span>{periodo(idioma, e.desde, e.hasta)}</span></p>
+            <p className="cv-linea"><strong>{e.rol[idioma]} · {e.donde}</strong><span>{periodoDe(idioma, e)}</span></p>
             <p className="cv-modalidad">{e.modalidad[idioma]}</p>
             <ul>{e.logros[idioma].map((l) => <li key={l.slice(0, 24)}>{l}</li>)}</ul>
           </article>
         ))}
+      </section>
+      <section>
+        <h2>{r.hackatones}</h2>
+        <ul className="cv-simple">
+          {HACKATONES.map((h) => <li key={h.id}><strong>{h.nombre}</strong> · {h.evento[idioma]} <span className="cv-tenue">· {h.resultado[idioma]} · {mes(idioma, h.fecha)}</span> — {h.linea[idioma]}</li>)}
+        </ul>
       </section>
       <section>
         <h2>{r.proyectos}</h2>
