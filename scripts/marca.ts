@@ -5,7 +5,7 @@
     app/apple-icon.png   ← 180 px
     app/favicon.ico      ← 16, 32 y 48 px (PNG dentro de ICO)
     lib/marca.generado.ts ← el «SW» ancho de la nav, como trazados (sin depender de que cargue la fuente)
-  Correr desde apps/swlarot: node --experimental-strip-types --no-warnings scripts/marca.ts
+  Correr desde la raíz del repo: node --experimental-strip-types --no-warnings scripts/marca.ts
 */
 import sharp from "sharp";
 import { readFileSync, writeFileSync, copyFileSync } from "node:fs";

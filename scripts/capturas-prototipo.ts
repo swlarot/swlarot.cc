@@ -2,7 +2,7 @@
   CAPTURAS DEL PROTOTIPO para la revisión de Jose (spec §10, fase 2): portada, Work y 404 en inglés y español a 1440, 1280
   y 400 px; la entrada a 1440 y 400; y el pase de página en vídeo, en tiempo real. `--disable-gpu-compositing`: sin él, el
   screencast de Playwright no captura las capas de GPU y el vídeo sale en blanco (lección del 22/09).
-  Con `bun run dev` en marcha, desde apps/swlarot: node --experimental-strip-types --no-warnings scripts/capturas-prototipo.ts
+  Con `bun run dev` en marcha, desde la raíz del repo: node --experimental-strip-types --no-warnings scripts/capturas-prototipo.ts
 */
 import { chromium } from "@playwright/test";
 import { mkdirSync, renameSync } from "node:fs";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { idiomaDe } from "@/lib/idioma-servidor";
 import { BASE } from "@/lib/idioma";
 import { CORREO, REDES } from "@/lib/redes";

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { absoluto } from "@vorluno/contenido/medios";
+import { absoluto } from "@/lib/contenido/medios";
 import type { Encuadre } from "@/lib/encuadres";
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { absoluto } from "@vorluno/contenido/medios";
+import { absoluto } from "@/lib/contenido/medios";
 import { crearReproductor } from "@/lib/reproductor";
 
 /** Uno a la vez en toda la pestaña (plan 2, Review Focus 1: memoria en el teléfono). */

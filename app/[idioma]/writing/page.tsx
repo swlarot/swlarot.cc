@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { INSIGHTS } from "@vorluno/contenido/insights";
+import { INSIGHTS } from "@/lib/contenido/insights";
 import { Pagina } from "@/components/Pagina";
 import { Vineta } from "@/components/Vineta";
 import { Leyenda } from "@/components/Leyenda";

@@ -3,7 +3,7 @@
   - public/poses/<id>.webp — tinta separada + silueta de papel, ≤ 1200 px por lado;
   - lib/poses.generado.ts — ancho, alto y la línea dominante (fila, columna) de cada pose, para <img width height> y anclas.
   `--hoja` deja además tmp/poses-hoja.png (todas sobre gris): una silueta abierta se ve gris por dentro.
-  Correr desde apps/swlarot: node --experimental-strip-types --no-warnings scripts/poses.ts [--hoja]
+  Correr desde la raíz del repo: node --experimental-strip-types --no-warnings scripts/poses.ts [--hoja]
 */
 import sharp from "sharp";
 import { readdirSync, writeFileSync, mkdirSync } from "node:fs";

@@ -1,6 +1,6 @@
 /*
   LAS IMÁGENES PARA REDES (plan 2 Task 12): fotografía /og-plantilla/<id> (solo existe en desarrollo) a 1200×630 en los dos
-  idiomas y las deja en public/og/<id>-<idioma>.png, que se commitean. Correr desde apps/swlarot con `bun run dev` sirviendo:
+  idiomas y las deja en public/og/<id>-<idioma>.png, que se commitean. Correr desde la raíz del repo con `bun run dev` sirviendo:
     SWLAROT_PUERTO=3300 node --experimental-strip-types --no-warnings scripts/og.ts
 */
 import { chromium } from "@playwright/test";

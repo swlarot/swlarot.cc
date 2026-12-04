@@ -1,4 +1,4 @@
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { BASE } from "@/lib/idioma";
 import { CORREO, REDES } from "@/lib/redes";
 import { CASOS_AUTOR } from "@/lib/casos-autor";

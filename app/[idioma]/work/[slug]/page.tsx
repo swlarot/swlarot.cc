@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
-import { PROYECTOS, proyectoPorSlug } from "@vorluno/contenido/proyectos";
+import { PROYECTOS, proyectoPorSlug } from "@/lib/contenido/proyectos";
 import { Pagina } from "@/components/Pagina";
 import { Vineta } from "@/components/Vineta";
 import { Leyenda } from "@/components/Leyenda";

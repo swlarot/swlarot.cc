@@ -1,4 +1,4 @@
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 
 /*
   EL LIBRO (spec §3): las páginas en orden de lectura. Cada una es una ruta interna; su URL pública sale de `rutaEn`. El

@@ -4,7 +4,7 @@
   Desde el 13/10/2026 public/cv.pdf y public/es/cv.pdf son el CV de Jose (JLGM-2026-CV-EN.pdf y JLGM-2026-CV-ES.pdf,
   exportados de su .docx): este guion ya NO escribe en public/ — deja la vista previa en tmp/cv/ (ignorada por git) para
   comparar. Para actualizar el CV del sitio se copian sus dos PDF nuevos encima de los de public/.
-  Correr desde apps/swlarot con el sitio sirviéndose (bun run dev o next start):
+  Correr desde la raíz del repo con el sitio sirviéndose (bun run dev o next start):
     SWLAROT_PUERTO=3300 node --experimental-strip-types --no-warnings scripts/cv.ts
 */
 import { chromium } from "@playwright/test";

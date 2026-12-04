@@ -1,5 +1,5 @@
-import { INVENTARIO } from "@vorluno/contenido/inventario";
-import { HILOS } from "@vorluno/contenido/hilos";
+import { INVENTARIO } from "@/lib/contenido/inventario";
+import { HILOS } from "@/lib/contenido/hilos";
 
 /*
   WRITING (spec §3 y §10): lo que escribo y dónde vive. Los insights de vorluno.dev salen firmados por Vorluno (Jose 21/09) y aquí se

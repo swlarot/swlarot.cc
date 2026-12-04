@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import type { PoseId } from "./poses.generado";
 import { alternas, rutaEn, type Idioma } from "./idioma";
 import { textos } from "./textos";
