@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { PAGINAS, numeroDe, siguiente, anterior, capituloDe } from "../../lib/libro";
 
 test("el libro: seis páginas en el orden de la spec §3", () => {

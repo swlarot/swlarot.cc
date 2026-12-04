@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { ENCUADRES } from "../../lib/encuadres";
 
 test("cada proyecto de /work tiene su encuadre, y nada más", () => {

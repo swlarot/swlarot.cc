@@ -1,6 +1,6 @@
 import { test, expect } from "bun:test";
 import { existsSync } from "node:fs";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { OG_PAGINAS, ogImagen } from "../../lib/og";
 import { TODAS } from "../../lib/libro";
 

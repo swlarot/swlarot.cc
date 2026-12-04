@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { CASOS_AUTOR, BLOQUES } from "../../lib/casos-autor";
 import { ETIQUETAS_ES, etiquetaMedida } from "../../lib/medidas";
 

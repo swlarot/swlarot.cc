@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { sinEntrada, pasadorListo } from "./util";
 
 test.beforeEach(async ({ context }) => sinEntrada(context));

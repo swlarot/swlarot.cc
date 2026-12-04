@@ -1,9 +1,9 @@
 import { test, expect } from "bun:test";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
-import { absoluto, ORIGEN_MEDIOS } from "@vorluno/contenido/medios";
-import { INSIGHTS } from "@vorluno/contenido/insights";
-import { ORIGEN } from "@vorluno/contenido/origen";
-import { INVENTARIO } from "@vorluno/contenido/inventario";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
+import { absoluto, ORIGEN_MEDIOS } from "@/lib/contenido/medios";
+import { INSIGHTS } from "@/lib/contenido/insights";
+import { ORIGEN } from "@/lib/contenido/origen";
+import { INVENTARIO } from "@/lib/contenido/inventario";
 
 test("seis proyectos con slug único y póster servible desde vorluno.dev", () => {
   expect(PROYECTOS).toHaveLength(6);

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { INSIGHTS } from "@vorluno/contenido/insights";
+import { INSIGHTS } from "@/lib/contenido/insights";
 import { NOTAS_LINKEDIN, TEARDOWNS } from "../../lib/escritos";
 import { sinEntrada, textoFueraDeViñeta, graves } from "./util";
 

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { PROYECTOS } from "@vorluno/contenido/proyectos";
+import { PROYECTOS } from "@/lib/contenido/proyectos";
 import { sinEntrada, textoFueraDeViñeta, graves } from "./util";
 
 test.beforeEach(async ({ context }) => sinEntrada(context));
